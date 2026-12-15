@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intern Ignite | Assessment Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    .reg-card {
+      max-width: 660px;
+      margin-top: 10px;
+    }
+
+    .reg-card h1 {
+      text-align: center;
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .reg-subtitle {
+      text-align: center;
+      color: #cbd5e1;
+      font-size: 14px;
+      margin: 0 0 26px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .goal-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .goal-chip {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e5e7eb;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .goal-chip:hover,
+    .goal-chip.selected {
+      background: rgba(255, 107, 0, 0.25);
+      border-color: #ffb347;
+      color: #ffffff;
+    }
+
+    .level-hint {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #ffd08a;
+      min-height: 20px;
+    }
+
+    .back-link {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    .back-link a {
+      color: #ffb347;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    @media (max-width: 640px) {
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 24 24" fill="url(#grad)" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff6b00"/>
+            <stop offset="100%" stop-color="#ffb347"/>
+          </linearGradient>
+        </defs>
+        <path d="M12 2C10 5 10 7 11 9C12 11 11 13 9 15C7 17 7 20 12 22C17 20 17 17 15 15C13 13 12 11 13 9C14 7 14 5 12 2Z"/>
+      </svg>
+      <span class="logo-text">Intern <span class="brand-ignite">Ignite</span></span>
+    </a>
+
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="registration.html" class="active">Assessment</a>
+      <a href="dashboard.html">My Dashboard</a>
+      <a href="recommendation.html">Recommendation</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <div class="glass-card reg-card">
+      <h1 class="gradient-title">Internship Readiness Assessment</h1>
+      <p class="reg-subtitle">
+        Select your CSE field and skill level first to start your tailored <strong>30-question</strong> assessment.
+      </p>
+
+      <div id="formAlert" class="alert-banner" role="alert"></div>
+
+      <form id="registrationForm" novalidate>
+        <div class="two-col">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" class="form-control" placeholder="e.g. Komal Sharma" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" class="form-control" placeholder="e.g. student@example.com" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="field">Select Your CSE Field / Specialization *</label>
+          <select id="field" class="form-control" required>
+            <option value="">-- Choose Your Field --</option>
+            <option value="Web Development">Web Development (HTML, CSS, JS, React, Frontend)</option>
+            <option value="Data Analytics">Data Analytics (SQL, Pandas, Statistics, BI &amp; A/B Testing)</option>
+            <option value="Artificial Intelligence">Artificial Intelligence (Search, Agents, NLP, LLMs &amp; RAG)</option>
+            <option value="Machine Learning">Machine Learning (Regression, Trees, Metrics &amp; Deep Learning)</option>
+            <option value="Automation & DevOps">Automation &amp; DevOps (Testing, Python/Bash, Docker, CI/CD, K8s)</option>
+            <option value="Backend & Cloud">Backend &amp; Cloud (REST APIs, Databases, Redis, AWS, System Design)</option>
+            <option value="Cybersecurity & Networking">Cybersecurity &amp; Networking (TCP/IP, Crypto, OWASP &amp; Defense)</option>
+            <option value="Mobile App Development">Mobile App Development (Android, iOS, Flutter, React Native)</option>
+            <option value="Core CS & DSA">Core CS &amp; DSA (Data Structures, Algorithms, OS, DBMS, OOP)</option>
+          </select>
+          <div class="goal-chips" id="fieldChips">
+            <button type="button" class="goal-chip" data-field="Web Development">Web Dev</button>
+            <button type="button" class="goal-chip" data-field="Data Analytics">Data Analytics</button>
+            <button type="button" class="goal-chip" data-field="Artificial Intelligence">AI</button>
+            <button type="button" class="goal-chip" data-field="Machine Learning">Machine Learning</button>
+            <button type="button" class="goal-chip" data-field="Automation & DevOps">Automation &amp; DevOps</button>
+            <button type="button" class="goal-chip" data-field="Backend & Cloud">Backend &amp; Cloud</button>
+            <button type="button" class="goal-chip" data-field="Cybersecurity & Networking">Cybersecurity</button>
+            <button type="button" class="goal-chip" data-field="Mobile App Development">Mobile Apps</button>
+            <button type="button" class="goal-chip" data-field="Core CS & DSA">Core CS &amp; DSA</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="skills">Select Your Skill Level *</label>
+          <select id="skills" class="form-control" required>
+            <option value="">-- Choose Skill Level --</option>
+            <option value="Beginner">Beginner (30 Questions — Core Foundations)</option>
+            <option value="Intermediate">Intermediate (30 Questions — Applied Engineering)</option>
+            <option value="Advanced">Advanced (30 Questions — Architecture &amp; Deep Mastery)</option>
+          </select>
+          <div id="levelHint" class="level-hint"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="goal">Target Internship Role / Specific Goal (Optional)</label>
+          <input type="text" id="goal" class="form-control" placeholder="e.g. Data Analyst Intern, ML Engineer Intern, QA Automation">
+        </div>
+
+        <div class="form-group">
+          <label for="feedback">Tell us about your internship preparation (Optional)</label>
+          <textarea id="feedback" class="form-control" rows="3" placeholder="Briefly describe projects, courses, or challenges you are working on"></textarea>
+        </div>
+
+        <button type="submit" id="startBtn" class="btn-flame" style="width: 100%; margin-top: 8px;">
+          Start Quiz →
+        </button>
+      </form>
+
+      <div class="back-link">
+        <a href="index.html">← Back to Home</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    © 2026 Intern Ignite. All Rights Reserved.
+  </footer>
+
+  <script src="assets/common.js"></script>
+  <script>
+    const fieldSummaries = {
+      'Web Development': 'HTML5, CSS3/Flexbox/Grid, JavaScript/ES6, React & Browser Performance',
+      'Data Analytics': 'SQL queries, Pandas, Descriptive & Inferential Stats, BI Charts & A/B Testing',
+      'Artificial Intelligence': 'Search algorithms, Minimax/Heuristics, NLP, Embeddings, RAG & Transformers',
+      'Machine Learning': 'Supervised/Unsupervised ML, Ensemble trees, Precision/Recall/F1, Optimization & Deep Learning',
+      'Automation & DevOps': 'Linux/Regex, Playwright/Selenium, Pytest, Docker, Cron, CI/CD & Kubernetes',
+      'Backend & Cloud': 'REST APIs, Databases/ACID, Redis Caching, Auth/JWT, Cloud & Distributed Design',
+      'Cybersecurity & Networking': 'OSI/TCP-IP, Ports, Subnetting, Encryption/Hashing, OWASP & Zero Trust',
+      'Mobile App Development': 'Android/iOS Lifecycle, Flutter/React Native, Local DBs, Offline Sync & Performance',
+      'Core CS & DSA': 'Arrays, Stacks/Queues, Trees/Graphs, DP, Big-O Complexity, OS, DBMS & OOP'
+    };
+
+    const levelNotes = {
+      Beginner: 'Foundational concepts & guided code/data traces (30 questions).',
+      Intermediate: 'Applied engineering scenarios, queries & problem-solving (30 questions).',
+      Advanced: 'Deep internals, optimization math & architecture trade-offs (30 questions).'
+    };
+
+    const fieldSelect = document.getElementById('field');
+    const skillsSelect = document.getElementById('skills');
+    const levelHint = document.getElementById('levelHint');
+    const goalInput = document.getElementById('goal');
+    const formAlert = document.getElementById('formAlert');
+
+    function showAlert(msg, type = 'error') {
+      formAlert.className = `alert-banner ${type}`;
+      formAlert.textContent = msg;
+      formAlert.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function updatePreviewHint() {
+      const f = fieldSelect.value;
+      const l = skillsSelect.value;
+      const parts = [];
+      if (f && fieldSummaries[f]) parts.push(`Track: ${fieldSummaries[f]}`);
+      if (l && levelNotes[l]) parts.push(`Level: ${levelNotes[l]}`);
+      levelHint.textContent = parts.join(' | ');
+    }
+
+    function syncChipHighlight() {
+      document.querySelectorAll('.goal-chip').forEach((c) => {
+        c.classList.toggle('selected', c.dataset.field === fieldSelect.value);
+      });
+    }
+
+    fieldSelect.addEventListener('change', () => {
+      syncChipHighlight();
+      updatePreviewHint();
+    });
+    skillsSelect.addEventListener('change', updatePreviewHint);
+
+    // Pre-fill field or level from URL query params
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramField = urlParams.get('field');
+    const paramLevel = urlParams.get('level');
+    if (paramField && fieldSummaries[paramField]) {
+      fieldSelect.value = paramField;
+      syncChipHighlight();
+    }
+    if (paramLevel && levelNotes[paramLevel]) {
+      skillsSelect.value = paramLevel;
+    }
+    updatePreviewHint();
+
+    // Quick-select CSE field chips
+    document.querySelectorAll('.goal-chip').forEach((chip) => {
+      chip.addEventListener('click', () => {
+        fieldSelect.value = chip.dataset.field;
+        syncChipHighlight();
+        updatePreviewHint();
+      });
+    });
+
+    document.getElementById('registrationForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      formAlert.className = 'alert-banner';
+
+      const nameInput = document.getElementById('name');
+      const emailInput = document.getElementById('email');
+      const feedbackInput = document.getElementById('feedback');
+      const startBtn = document.getElementById('startBtn');
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const field = fieldSelect.value;
+      const skills = skillsSelect.value;
+      const goal = goalInput.value.trim() || field;
+      const feedback = feedbackInput.value.trim();
+
+      if (!/^[A-Za-z][A-Za-z .'-]{1,59}$/.test(name)) {
+        showAlert('Please enter a valid full name (2–60 characters, letters, spaces, dots, or hyphens).');
+        nameInput.focus();
+        return;
+      }
+
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showAlert('Please enter a valid email address.');
+        emailInput.focus();
+        return;
+      }
+
+      if (!field) {
+        showAlert('Please select your CSE field / specialization first.');
+        fieldSelect.focus();
+        return;
+      }
+
+      if (!skills) {
+        showAlert('Please select your skill level (Beginner, Intermediate, or Advanced) before starting.');
+        skillsSelect.focus();
+        return;
+      }
+
+      if (feedbackInput.value !== '' && feedback === '') {
+        showAlert('Preparation details cannot contain only spaces.');
+        feedbackInput.focus();
+        return;
+      }
+
+      localStorage.setItem('username', name);
+      localStorage.setItem('useremail', email);
+      localStorage.setItem('cseField', field);
+      localStorage.setItem('skills', skills);
+      localStorage.setItem('careerGoal', goal);
+      localStorage.setItem('preparation', feedback);
+
+      startBtn.disabled = true;
+      startBtn.textContent = 'Starting Quiz...';
+
+      try {
+        const response = await fetch(InternIgnite.apiUrl('/api/register'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            field,
+            skills,
+            goal,
+            preparation: feedback,
+          }),
+        });
+        const result = await response.json();
+        if (result.success && result.registrationId) {
+          localStorage.setItem('registrationId', String(result.registrationId));
+        } else {
+          localStorage.removeItem('registrationId');
+        }
+      } catch (err) {
+        console.warn('Backend unreachable, continuing with local data:', err);
+        localStorage.removeItem('registrationId');
+      }
+
+      showAlert(`Ready! Starting your 30-question ${field} (${skills}) quiz...`, 'success');
+      setTimeout(() => {
+        window.location.href = 'quiz.html';
+      }, 400);
+    });
+  </script>
+</body>
+</html>

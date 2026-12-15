@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intern Ignite | Assessment Result</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    .result-wrap {
+      width: 100%;
+      max-width: 980px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .summary-card {
+      text-align: center;
+    }
+
+    .summary-card h1 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin: 24px 0;
+    }
+
+    .metric-box {
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .metric-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffb347;
+      margin-top: 4px;
+    }
+
+    .verdict-box {
+      background: rgba(255, 107, 0, 0.14);
+      border: 1px solid rgba(255, 179, 71, 0.4);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin: 10px 0 24px;
+    }
+
+    .verdict-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffd08a;
+      margin-bottom: 4px;
+    }
+
+    .action-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .topic-card {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .topic-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .topic-bar {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .topic-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 23, 42, 0.45);
+      color: #e5e7eb;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: rgba(255, 107, 0, 0.28);
+      border-color: #ffb347;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .review-item {
+      background: rgba(15, 23, 42, 0.45);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      border-left: 4px solid #10b981;
+    }
+
+    .review-item.wrong {
+      border-left-color: #ef4444;
+    }
+
+    .review-q {
+      font-weight: 600;
+      margin: 6px 0 10px;
+      white-space: pre-wrap;
+    }
+
+    .review-answers {
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: #e5e7eb;
+    }
+
+    .review-exp {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 24 24" fill="url(#grad)" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff6b00"/>
+            <stop offset="100%" stop-color="#ffb347"/>
+          </linearGradient>
+        </defs>
+        <path d="M12 2C10 5 10 7 11 9C12 11 11 13 9 15C7 17 7 20 12 22C17 20 17 17 15 15C13 13 12 11 13 9C14 7 14 5 12 2Z"/>
+      </svg>
+      <span class="logo-text">Intern <span class="brand-ignite">Ignite</span></span>
+    </a>
+
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="registration.html">Assessment</a>
+      <a href="dashboard.html">My Dashboard</a>
+      <a href="recommendation.html">Recommendation</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <div class="result-wrap" id="resultRoot">
+      <div class="glass-card" style="text-align: center;">
+        <h2>Loading Your Assessment Report...</h2>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    © 2026 Intern Ignite. All Rights Reserved.
+  </footer>
+
+  <script src="assets/common.js"></script>
+  <script>
+    let currentResult = null;
+    let reviewFilter = 'all';
+
+    async function loadResult() {
+      const root = document.getElementById('resultRoot');
+      const params = new URLSearchParams(window.location.search);
+      const sessionId = params.get('session') || localStorage.getItem('lastSessionId');
+
+      if (sessionId) {
+        try {
+          const res = await fetch(InternIgnite.apiUrl(`/api/quiz/result/${encodeURIComponent(sessionId)}`));
+          const data = await res.json();
+          if (data.success) {
+            currentResult = data;
+            localStorage.setItem('lastQuizResult', JSON.stringify(data));
+          }
+        } catch (err) {
+          console.warn('Could not fetch session result from server, falling back to localStorage:', err);
+        }
+      }
+
+      if (!currentResult) {
+        try {
+          const cached = localStorage.getItem('lastQuizResult');
+          if (cached) currentResult = JSON.parse(cached);
+        } catch {
+          currentResult = null;
+        }
+      }
+
+      if (!currentResult) {
+        root.innerHTML = `
+          <div class="glass-card summary-card">
+            <h1 class="gradient-title">No Assessment Found</h1>
+            <p style="color:#cbd5e1; margin-bottom:24px;">
+              You haven't completed an assessment yet in this browser session. Take our 30-question level-specific quiz to view your readiness report!
+            </p>
+            <div class="action-row">
+              <a class="btn-flame" href="registration.html">Start Assessment →</a>
+              <a class="btn-secondary" href="index.html">Back to Home</a>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      renderReport();
+    }
+
+    function setFilter(mode) {
+      reviewFilter = mode;
+      renderReviewItems();
+      document.querySelectorAll('.filter-pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.filter === mode);
+      });
+    }
+
+    function renderReviewItems() {
+      const list = document.getElementById('reviewList');
+      if (!list || !currentResult || !Array.isArray(currentResult.review)) return;
+
+      const filtered = currentResult.review.filter((item) => {
+        if (reviewFilter === 'wrong') return !item.isCorrect;
+        if (reviewFilter === 'correct') return item.isCorrect;
+        return true;
+      });
+
+      if (!filtered.length) {
+        list.innerHTML = '<p style="color:#cbd5e1;">No questions match this filter.</p>';
+        return;
+      }
+
+      list.innerHTML = filtered
+        .map((item) => {
+          const userOptText = item.userAnswer
+            ? `${item.userAnswer}. ${item.options[item.userAnswer] || ''}`
+            : 'Not Answered';
+          const rightOptText = `${item.correctAnswer}. ${item.options[item.correctAnswer] || ''}`;
+
+          return `
+            <div class="review-item ${item.isCorrect ? 'correct' : 'wrong'}">
+              <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:12px;">
+                <span style="color:#ffd08a; font-weight:600;">${InternIgnite.escapeHtml(item.topic)}</span>
+                <span style="font-weight:700; color:${item.isCorrect ? '#6ee7b7' : '#fca5a5'};">
+                  ${item.isCorrect ? '✓ Correct' : '✕ Incorrect'}
+                </span>
+              </div>
+              <div class="review-q">${InternIgnite.escapeHtml(item.q)}</div>
+              <div class="review-answers">
+                <div>Your Answer: <strong style="color:${item.isCorrect ? '#6ee7b7' : '#fca5a5'};">${InternIgnite.escapeHtml(userOptText)}</strong></div>
+                ${!item.isCorrect ? `<div>Correct Answer: <strong style="color:#6ee7b7;">${InternIgnite.escapeHtml(rightOptText)}</strong></div>` : ''}
+              </div>
+              ${item.explanation ? `<div class="review-exp">💡 <strong>Explanation:</strong> ${InternIgnite.escapeHtml(item.explanation)}</div>` : ''}
+              ${!item.isCorrect && item.recommendation ? `<div class="review-exp" style="background:rgba(255,179,71,0.12); border:1px solid rgba(255,179,71,0.35); color:#fde68a;">📌 <strong>Recommendation:</strong> ${InternIgnite.escapeHtml(item.recommendation)}</div>` : ''}
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderReport() {
+      const root = document.getElementById('resultRoot');
+      const r = currentResult;
+      const candidateName = localStorage.getItem('username') || 'Candidate';
+      const total = r.totalQuestions || 30;
+      const pct = r.percentage !== undefined ? r.percentage : Math.round((r.score / total) * 100);
+      const evalInfo = r.evaluation || {
+        status: pct >= 75 ? 'Internship Ready' : pct >= 50 ? 'Almost Ready' : 'Needs Practice',
+        message: 'Review your topic breakdown and explanations below.',
+      };
+
+      const topicHtml = (r.topicBreakdown || [])
+        .map((t) => {
+          const color = t.accuracy >= 75 ? '#10b981' : t.accuracy >= 50 ? '#f59e0b' : '#ef4444';
+          return `
+            <div class="topic-card">
+              <div class="topic-row">
+                <span>${InternIgnite.escapeHtml(t.topic)}</span>
+                <span style="color:${color};">${t.correct}/${t.total} (${t.accuracy}%)</span>
+              </div>
+              <div class="topic-bar">
+                <div class="topic-bar-fill" style="width:${t.accuracy}%; background:${color};"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      root.innerHTML = `
+        <section class="glass-card summary-card">
+          <div style="margin-bottom: 10px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;">
+            <span class="level-badge" style="background: rgba(99,102,241,0.28); color:#e0e7ff; border:1px solid rgba(165,180,252,0.45);">${InternIgnite.escapeHtml(r.field || localStorage.getItem('quizField') || 'Core CS & DSA')}</span>
+            <span class="level-badge ${InternIgnite.levelBadgeClass(r.level)}">${InternIgnite.escapeHtml(r.level)} Level</span>
+          </div>
+          <h1 class="gradient-title">Assessment Completed, ${InternIgnite.escapeHtml(candidateName)}!</h1>
+
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <div class="metric-label">Score</div>
+              <div class="metric-value">${r.score} / ${total}</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Accuracy</div>
+              <div class="metric-value">${pct}%</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Time Taken</div>
+              <div class="metric-value">${InternIgnite.formatDuration(r.timeTakenSeconds)}</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Readiness</div>
+              <div class="metric-value" style="font-size:20px; padding-top:4px;">${InternIgnite.escapeHtml(evalInfo.status)}</div>
+            </div>
+          </div>
+
+          <div class="verdict-box">
+            <div class="verdict-title">${InternIgnite.escapeHtml(evalInfo.status)}</div>
+            <p style="margin:0; color:#e5e7eb; font-size:15px;">${InternIgnite.escapeHtml(evalInfo.message)}</p>
+          </div>
+
+          <div class="action-row">
+            <a class="btn-flame" href="dashboard.html">My Dashboard &amp; Stored Tests</a>
+            <a class="btn-secondary" href="quiz.html">Take Fresh 30-Question Quiz ↻</a>
+            <a class="btn-secondary" href="recommendation.html">View Personalized Recommendations</a>
+            <a class="btn-secondary" href="index.html">Back to Home</a>
+          </div>
+        </section>
+
+        ${topicHtml ? `
+        <section class="glass-card">
+          <h2 style="margin:0 0 6px;">📊 Topic-Wise Performance Breakdown</h2>
+          <p style="margin:0; color:#cbd5e1; font-size:14px;">Identify your strongest subjects and where to focus next.</p>
+          <div class="topic-grid">${topicHtml}</div>
+        </section>
+        ` : ''}
+
+        <section class="glass-card">
+          <div class="review-header">
+            <div>
+              <h2 style="margin:0 0 4px;">📝 Detailed Answer Review (${total} Questions)</h2>
+              <p style="margin:0; color:#cbd5e1; font-size:14px;">Inspect every question with verified answers and explanations.</p>
+            </div>
+            <div class="filter-pills">
+              <button type="button" class="filter-pill active" data-filter="all" onclick="setFilter('all')">All (${total})</button>
+              <button type="button" class="filter-pill" data-filter="wrong" onclick="setFilter('wrong')">Incorrect (${total - r.score})</button>
+              <button type="button" class="filter-pill" data-filter="correct" onclick="setFilter('correct')">Correct (${r.score})</button>
+            </div>
+          </div>
+          <div id="reviewList"></div>
+        </section>
+      `;
+
+      renderReviewItems();
+    }
+
+    loadResult();
+  </script>
+</body>
+</html>

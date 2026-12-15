@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intern Ignite | Contact Us</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    .contact-grid {
+      width: 100%;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .info-item {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+
+    .info-item h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      color: #ffd08a;
+    }
+
+    .info-item p {
+      margin: 0;
+      color: #e5e7eb;
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 24 24" fill="url(#grad)" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff6b00"/>
+            <stop offset="100%" stop-color="#ffb347"/>
+          </linearGradient>
+        </defs>
+        <path d="M12 2C10 5 10 7 11 9C12 11 11 13 9 15C7 17 7 20 12 22C17 20 17 17 15 15C13 13 12 11 13 9C14 7 14 5 12 2Z"/>
+      </svg>
+      <span class="logo-text">Intern <span class="brand-ignite">Ignite</span></span>
+    </a>
+
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="registration.html">Assessment</a>
+      <a href="dashboard.html">My Dashboard</a>
+      <a href="recommendation.html">Recommendation</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <div class="contact-grid">
+      <section class="glass-card">
+        <h1 class="gradient-title" style="font-size: 28px;">📞 Contact Us</h1>
+        <p style="color: #cbd5e1; font-size: 14px;">
+          Have questions about your assessment, internship tracks, or feedback for Intern Ignite? Reach out anytime!
+        </p>
+
+        <div class="info-item">
+          <h3>📧 Email Support</h3>
+          <p><strong>internignite@gmail.com</strong></p>
+        </div>
+
+        <div class="info-item">
+          <h3>🏢 Institute Address</h3>
+          <p>Hi-Tech Institute of Engineering &amp; Technology, Ghaziabad, Uttar Pradesh, India</p>
+        </div>
+
+        <div style="margin-top: 22px;">
+          <a href="index.html" class="btn-secondary">← Back to Home</a>
+        </div>
+      </section>
+
+      <section class="glass-card">
+        <h2 style="margin-top: 0;">💬 Send us a Message</h2>
+        <div id="contactAlert" class="alert-banner" role="alert"></div>
+
+        <form id="contactForm">
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" class="form-control" placeholder="Enter your full name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" class="form-control" placeholder="Enter your email address" required>
+          </div>
+
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" class="form-control" placeholder="e.g. Assessment Feedback / Internship Query">
+          </div>
+
+          <div class="form-group">
+            <label for="message">Your Message *</label>
+            <textarea id="message" class="form-control" rows="4" placeholder="Write your message here..." required></textarea>
+          </div>
+
+          <button type="submit" id="sendBtn" class="btn-flame" style="width: 100%;">
+            Send Message →
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    © 2026 Intern Ignite. All Rights Reserved.
+  </footer>
+
+  <script src="assets/common.js"></script>
+  <script>
+    const alertBox = document.getElementById('contactAlert');
+    const form = document.getElementById('contactForm');
+    const sendBtn = document.getElementById('sendBtn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      alertBox.className = 'alert-banner';
+
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if (!name || !email || !message) {
+        alertBox.className = 'alert-banner error';
+        alertBox.textContent = 'Please fill in your name, email, and message.';
+        return;
+      }
+
+      sendBtn.disabled = true;
+      sendBtn.textContent = 'Sending Message...';
+
+      try {
+        const res = await fetch(InternIgnite.apiUrl('/api/contact'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, subject, message }),
+        });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.message || 'Failed to send message.');
+
+        alertBox.className = 'alert-banner success';
+        alertBox.textContent = data.message || 'Thank you! Your message has been sent successfully.';
+        form.reset();
+      } catch (err) {
+        alertBox.className = 'alert-banner error';
+        alertBox.textContent = err.message || 'Could not reach server. Please ensure the backend is running.';
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = 'Send Message →';
+      }
+    });
+  </script>
+</body>
+</html>

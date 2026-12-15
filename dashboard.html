@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intern Ignite | Student Profile &amp; Test History</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    .dash-wrap {
+      width: 100%;
+      max-width: 1140px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .lookup-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .lookup-row input {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .metric-box {
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 12px;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .metric-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: #ffb347;
+      margin-top: 4px;
+    }
+
+    .dash-split {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .attempt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 760px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .attempt-card {
+      background: rgba(15, 23, 42, 0.48);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 15px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+
+    .attempt-card:hover {
+      border-color: rgba(255, 179, 71, 0.6);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .attempt-card.active {
+      border-color: #ff6b00;
+      background: rgba(255, 107, 0, 0.16);
+      box-shadow: 0 0 0 2px rgba(255, 107, 0, 0.25);
+    }
+
+    .attempt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .attempt-score {
+      font-size: 19px;
+      font-weight: 800;
+      color: #ffb347;
+    }
+
+    .attempt-meta {
+      font-size: 12px;
+      color: #cbd5e1;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .topic-rec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin: 14px 0 22px;
+    }
+
+    .topic-rec-card {
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 23, 42, 0.45);
+      color: #e5e7eb;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      background: rgba(255, 107, 0, 0.28);
+      border-color: #ffb347;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .mistake-card {
+      background: rgba(15, 23, 42, 0.48);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+      border-left: 4px solid #10b981;
+    }
+
+    .mistake-card.wrong {
+      border-left-color: #ef4444;
+    }
+
+    .mistake-q {
+      font-weight: 600;
+      margin: 8px 0 12px;
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+
+    .answer-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .ans-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .ans-box.user-wrong {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    .ans-box.user-right {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+    }
+
+    .ans-box.correct-ref {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+    }
+
+    .rec-callout {
+      background: rgba(255, 179, 71, 0.12);
+      border: 1px solid rgba(255, 179, 71, 0.35);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #fde68a;
+      margin-top: 8px;
+    }
+
+    .exp-callout {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 960px) {
+      .dash-split {
+        grid-template-columns: 1fr;
+      }
+      .answer-compare {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 24 24" fill="url(#grad)" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff6b00"/>
+            <stop offset="100%" stop-color="#ffb347"/>
+          </linearGradient>
+        </defs>
+        <path d="M12 2C10 5 10 7 11 9C12 11 11 13 9 15C7 17 7 20 12 22C17 20 17 17 15 15C13 13 12 11 13 9C14 7 14 5 12 2Z"/>
+      </svg>
+      <span class="logo-text">Intern <span class="brand-ignite">Ignite</span></span>
+    </a>
+
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="registration.html">Assessment</a>
+      <a href="dashboard.html" class="active">My Dashboard</a>
+      <a href="recommendation.html">Recommendation</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <div class="dash-wrap">
+      <!-- Profile & Lookup Header -->
+      <section class="glass-card">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:14px;">
+          <div>
+            <h1 class="gradient-title" style="margin-bottom: 6px;">👤 Student Profile &amp; Stored Assessments</h1>
+            <p style="margin:0; color:#cbd5e1; font-size:14px;">
+              View all your stored quizzes, compare your answers vs. correct answers, inspect mistakes, and review personalized recommendations.
+            </p>
+          </div>
+          <a href="registration.html" class="btn-flame">Take New Quiz →</a>
+        </div>
+
+        <form id="lookupForm" class="lookup-row">
+          <input type="email" id="lookupEmail" class="form-control" placeholder="Enter your registered email address to load your saved tests..." required>
+          <button type="submit" class="btn-flame">Load My Tests</button>
+        </form>
+        <div id="dashAlert" class="alert-banner" style="margin-top: 14px; margin-bottom: 0;"></div>
+
+        <div id="profileSummary"></div>
+      </section>
+
+      <!-- History + Mistake Inspector Split -->
+      <div id="historyWorkspace" style="display: none;" class="dash-split">
+        <aside class="glass-card" style="padding: 22px;">
+          <h2 style="margin: 0 0 6px; font-size: 19px;">📚 My Stored Tests</h2>
+          <p style="margin: 0 0 14px; font-size: 13px; color: #cbd5e1;">Click any attempt to inspect score, mistakes &amp; recommendations.</p>
+          <div class="attempt-list" id="attemptList"></div>
+        </aside>
+
+        <section class="glass-card" id="inspectorPane">
+          <div style="text-align:center; padding: 30px; color:#cbd5e1;">
+            Select a stored test from the left to review your score, mistakes, and recommendations.
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    © 2026 Intern Ignite. All Rights Reserved.
+  </footer>
+
+  <script src="assets/common.js"></script>
+  <script>
+    let historyData = null;
+    let activeSessionDetail = null;
+    let inspectorFilter = 'wrong';
+
+    const lookupEmailInput = document.getElementById('lookupEmail');
+    const dashAlert = document.getElementById('dashAlert');
+
+    function showDashAlert(msg, type = 'error') {
+      dashAlert.className = `alert-banner ${type}`;
+      dashAlert.textContent = msg;
+    }
+
+    function clearDashAlert() {
+      dashAlert.className = 'alert-banner';
+      dashAlert.textContent = '';
+    }
+
+    async function loadStudentHistory(email) {
+      const clean = String(email || '').trim().toLowerCase();
+      if (!clean) return;
+
+      clearDashAlert();
+      localStorage.setItem('useremail', clean);
+
+      try {
+        const res = await fetch(InternIgnite.apiUrl(`/api/student/history?email=${encodeURIComponent(clean)}`));
+        const data = await res.json();
+        if (!data.success) throw new Error(data.message || 'Could not load student history.');
+
+        historyData = data;
+        renderProfileSummary();
+        renderAttemptsList();
+
+        if (data.attempts.length > 0) {
+          document.getElementById('historyWorkspace').style.display = 'grid';
+          inspectAttempt(data.attempts[0].sessionId);
+        } else {
+          document.getElementById('historyWorkspace').style.display = 'none';
+          showDashAlert(`No completed tests stored yet for ${clean}. Take a 30-question quiz to save your first assessment!`, 'error');
+        }
+      } catch (err) {
+        showDashAlert(err.message || 'Unable to connect to server.', 'error');
+      }
+    }
+
+    function renderProfileSummary() {
+      const box = document.getElementById('profileSummary');
+      if (!historyData || (!historyData.profile && !historyData.attempts.length)) {
+        box.innerHTML = '';
+        return;
+      }
+
+      const p = historyData.profile || {};
+      const s = historyData.stats || {};
+      const displayName = p.name || localStorage.getItem('username') || 'Student';
+
+      box.innerHTML = `
+        <div style="margin-top:20px; padding-top:18px; border-top:1px solid rgba(255,255,255,0.12); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+          <div>
+            <div style="font-size:20px; font-weight:700;">${InternIgnite.escapeHtml(displayName)}</div>
+            <div style="font-size:13px; color:#cbd5e1;">${InternIgnite.escapeHtml(p.email || lookupEmailInput.value)}</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            ${p.field ? `<span class="level-badge" style="background:rgba(99,102,241,0.28); color:#e0e7ff; border:1px solid rgba(165,180,252,0.45);">${InternIgnite.escapeHtml(p.field)}</span>` : ''}
+            ${p.skillLevel ? `<span class="level-badge ${InternIgnite.levelBadgeClass(p.skillLevel)}">${InternIgnite.escapeHtml(p.skillLevel)} Level</span>` : ''}
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="metric-box">
+            <div class="metric-label">Stored Tests</div>
+            <div class="metric-value">${s.totalAttempts || 0}</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Best Accuracy</div>
+            <div class="metric-value">${s.bestPercentage || 0}%</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Average Accuracy</div>
+            <div class="metric-value">${s.averagePercentage || 0}%</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Questions Answered</div>
+            <div class="metric-value">${s.totalCorrect || 0} / ${s.totalQuestionsAnswered || 0}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAttemptsList() {
+      const list = document.getElementById('attemptList');
+      if (!historyData || !historyData.attempts.length) {
+        list.innerHTML = '';
+        return;
+      }
+
+      list.innerHTML = historyData.attempts
+        .map((att) => {
+          const isActive = activeSessionDetail && activeSessionDetail.sessionId === att.sessionId;
+          return `
+            <div class="attempt-card ${isActive ? 'active' : ''}" onclick="inspectAttempt('${att.sessionId}')">
+              <div class="attempt-top">
+                <span class="attempt-score">${att.score} / ${att.totalQuestions} (${att.percentage}%)</span>
+                <span class="level-badge ${InternIgnite.levelBadgeClass(att.level)}">${InternIgnite.escapeHtml(att.level)}</span>
+              </div>
+              <div style="font-size:14px; font-weight:600; color:#e0e7ff;">${InternIgnite.escapeHtml(att.field)}</div>
+              <div class="attempt-meta">
+                <span>❌ Mistakes: ${att.mistakeCount}</span>
+                <span>⏱ ${InternIgnite.formatDuration(att.timeTakenSeconds)}</span>
+              </div>
+              <div class="attempt-meta" style="color:#94a3b8; margin-top:4px;">
+                <span>${InternIgnite.escapeHtml(att.createdAt)}</span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    async function inspectAttempt(sessionId) {
+      const pane = document.getElementById('inspectorPane');
+      pane.innerHTML = '<div style="text-align:center; padding:40px;">Loading test details &amp; mistakes...</div>';
+
+      try {
+        const res = await fetch(InternIgnite.apiUrl(`/api/quiz/result/${encodeURIComponent(sessionId)}`));
+        const data = await res.json();
+        if (!data.success) throw new Error(data.message || 'Failed to load test session.');
+
+        activeSessionDetail = data;
+        const mistakeCount = (data.review || []).filter((q) => !q.isCorrect).length;
+        inspectorFilter = mistakeCount > 0 ? 'wrong' : 'all';
+
+        renderAttemptsList();
+        renderInspector();
+      } catch (err) {
+        pane.innerHTML = `<div class="alert-banner error">${InternIgnite.escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    function setInspectorFilter(mode) {
+      inspectorFilter = mode;
+      renderReviewItems();
+      document.querySelectorAll('#inspectorPane .filter-pill').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.filter === mode);
+      });
+    }
+
+    function renderInspector() {
+      const pane = document.getElementById('inspectorPane');
+      const d = activeSessionDetail;
+      if (!d) return;
+
+      const total = d.totalQuestions || 30;
+      const mistakes = total - d.score;
+
+      const weakTopics = (d.topicBreakdown || [])
+        .filter((t) => t.accuracy < 75)
+        .sort((a, b) => a.accuracy - b.accuracy);
+
+      const weakHtml = weakTopics.length
+        ? weakTopics
+            .map(
+              (t) => `
+            <div class="topic-rec-card">
+              <div style="display:flex; justify-content:space-between; font-weight:700; font-size:14px; margin-bottom:6px;">
+                <span style="color:#ffd08a;">${InternIgnite.escapeHtml(t.topic)}</span>
+                <span style="color:${t.accuracy >= 50 ? '#fcd34d' : '#fca5a5'};">${t.correct}/${t.total} (${t.accuracy}%)</span>
+              </div>
+              <p style="margin:0; font-size:12.5px; color:#d1d5db;">
+                ${InternIgnite.escapeHtml(t.recommendation || 'Practice core concepts in this topic.')}
+              </p>
+            </div>
+          `
+            )
+            .join('')
+        : '<p style="color:#6ee7b7; margin:8px 0 18px;">🎉 Strong performance across all topics (75%+ accuracy in every topic)!</p>';
+
+      pane.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; padding-bottom:16px; border-bottom:1px solid rgba(255,255,255,0.12);">
+          <div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+              <span class="level-badge" style="background:rgba(99,102,241,0.28); color:#e0e7ff; border:1px solid rgba(165,180,252,0.45);">${InternIgnite.escapeHtml(d.field)}</span>
+              <span class="level-badge ${InternIgnite.levelBadgeClass(d.level)}">${InternIgnite.escapeHtml(d.level)} Level</span>
+            </div>
+            <h2 style="margin:0;">Score: ${d.score} / ${total} (${d.percentage}%)</h2>
+            <p style="margin:4px 0 0; font-size:13px; color:#cbd5e1;">
+              Attempted: ${InternIgnite.escapeHtml(d.createdAt || '')} • Time: ${InternIgnite.formatDuration(d.timeTakenSeconds)} • Status: ${InternIgnite.escapeHtml((d.evaluation && d.evaluation.status) || '')}
+            </p>
+          </div>
+          <a href="result.html?session=${encodeURIComponent(d.sessionId)}" class="btn-secondary">Open Full Report Page</a>
+        </div>
+
+        <div style="margin-top: 18px;">
+          <h3 style="margin:0 0 4px; font-size:17px;">🎯 Recommendations Based on Your Mistakes</h3>
+          <p style="margin:0; font-size:13px; color:#cbd5e1;">Priority topics to revise from this assessment:</p>
+          <div class="topic-rec-grid">${weakHtml}</div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+          <h3 style="margin:0; font-size:17px;">🔍 Question-by-Question Answer &amp; Mistake Review</h3>
+          <div class="filter-pills">
+            <button type="button" class="filter-pill ${inspectorFilter === 'wrong' ? 'active' : ''}" data-filter="wrong" onclick="setInspectorFilter('wrong')">Mistakes Only (${mistakes})</button>
+            <button type="button" class="filter-pill ${inspectorFilter === 'all' ? 'active' : ''}" data-filter="all" onclick="setInspectorFilter('all')">All (${total})</button>
+            <button type="button" class="filter-pill ${inspectorFilter === 'correct' ? 'active' : ''}" data-filter="correct" onclick="setInspectorFilter('correct')">Correct (${d.score})</button>
+          </div>
+        </div>
+
+        <div id="inspectorReviewList"></div>
+      `;
+
+      renderReviewItems();
+    }
+
+    function renderReviewItems() {
+      const container = document.getElementById('inspectorReviewList');
+      if (!container || !activeSessionDetail) return;
+
+      const items = (activeSessionDetail.review || []).filter((q) => {
+        if (inspectorFilter === 'wrong') return !q.isCorrect;
+        if (inspectorFilter === 'correct') return q.isCorrect;
+        return true;
+      });
+
+      if (!items.length) {
+        container.innerHTML =
+          inspectorFilter === 'wrong'
+            ? '<p style="color:#6ee7b7; padding:12px 0;">Zero mistakes in this test — 100% score! 🎉</p>'
+            : '<p style="color:#cbd5e1;">No questions match this filter.</p>';
+        return;
+      }
+
+      container.innerHTML = items
+        .map((item) => {
+          const userText = item.userAnswer
+            ? `${item.userAnswer}. ${item.options[item.userAnswer] || ''}`
+            : 'Not Answered';
+          const rightText = `${item.correctAnswer}. ${item.options[item.correctAnswer] || ''}`;
+
+          return `
+            <div class="mistake-card ${item.isCorrect ? 'correct' : 'wrong'}">
+              <div style="display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:12px;">
+                <span style="color:#ffd08a; font-weight:600;">${InternIgnite.escapeHtml(item.topic)}</span>
+                <span style="font-weight:700; color:${item.isCorrect ? '#6ee7b7' : '#fca5a5'};">
+                  ${item.isCorrect ? '✓ Correct Answer' : '✕ Mistake'}
+                </span>
+              </div>
+
+              <div class="mistake-q">${InternIgnite.escapeHtml(item.q)}</div>
+
+              <div class="answer-compare">
+                <div class="ans-box ${item.isCorrect ? 'user-right' : 'user-wrong'}">
+                  <div style="font-size:11px; text-transform:uppercase; opacity:0.85; margin-bottom:3px;">Your Answer</div>
+                  <strong>${InternIgnite.escapeHtml(userText)}</strong>
+                </div>
+                <div class="ans-box correct-ref">
+                  <div style="font-size:11px; text-transform:uppercase; opacity:0.85; margin-bottom:3px;">Correct Answer</div>
+                  <strong>${InternIgnite.escapeHtml(rightText)}</strong>
+                </div>
+              </div>
+
+              ${item.explanation ? `<div class="exp-callout">💡 <strong>Why this is right:</strong> ${InternIgnite.escapeHtml(item.explanation)}</div>` : ''}
+              ${!item.isCorrect && item.recommendation ? `<div class="rec-callout">📌 <strong>Recommendation:</strong> ${InternIgnite.escapeHtml(item.recommendation)}</div>` : ''}
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    document.getElementById('lookupForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      loadStudentHistory(lookupEmailInput.value);
+    });
+
+    // Auto-load saved student profile if present in localStorage or ?email=
+    const params = new URLSearchParams(window.location.search);
+    const initialEmail = params.get('email') || localStorage.getItem('useremail') || '';
+    if (initialEmail) {
+      lookupEmailInput.value = initialEmail;
+      loadStudentHistory(initialEmail);
+    }
+  </script>
+</body>
+</html>

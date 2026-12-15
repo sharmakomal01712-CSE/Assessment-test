@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intern Ignite | Personalized Recommendations</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    .rec-wrap {
+      width: 100%;
+      max-width: 980px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .personal-banner {
+      border: 1px solid rgba(255, 179, 71, 0.45);
+      background: rgba(255, 107, 0, 0.12);
+    }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+
+    .tier-card {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 22px;
+    }
+
+    .tier-card h3 {
+      margin: 0 0 12px;
+      font-size: 18px;
+      color: #ffd08a;
+    }
+
+    .tier-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #e5e7eb;
+      font-size: 14px;
+    }
+
+    .tier-card li {
+      margin-bottom: 8px;
+    }
+
+    .weak-topic-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .weak-topic-box {
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 24 24" fill="url(#grad)" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff6b00"/>
+            <stop offset="100%" stop-color="#ffb347"/>
+          </linearGradient>
+        </defs>
+        <path d="M12 2C10 5 10 7 11 9C12 11 11 13 9 15C7 17 7 20 12 22C17 20 17 17 15 15C13 13 12 11 13 9C14 7 14 5 12 2Z"/>
+      </svg>
+      <span class="logo-text">Intern <span class="brand-ignite">Ignite</span></span>
+    </a>
+
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="registration.html">Assessment</a>
+      <a href="dashboard.html">My Dashboard</a>
+      <a href="recommendation.html" class="active">Recommendation</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <div class="rec-wrap">
+      <section class="glass-card" style="text-align: center;">
+        <h1 class="gradient-title" style="font-size: 32px; margin-bottom: 8px;">
+          🌟 Internship Readiness Recommendations
+        </h1>
+        <p style="margin: 0; color: #cbd5e1;">
+          Actionable next steps tailored to your assessment score, skill tier, and topic performance.
+        </p>
+      </section>
+
+      <section id="personalizedSection"></section>
+
+      <section class="glass-card">
+        <h2 style="margin-top: 0;">📈 General Readiness Roadmap by Score Tier</h2>
+        <div class="tier-grid">
+          <div class="tier-card">
+            <h3>🚀 High Score (75% – 100%)</h3>
+            <ul>
+              <li>Start applying for internships on LinkedIn, Internshala, Wellfound, and company career portals.</li>
+              <li>Polish 2–3 deployed projects on GitHub with clear READMEs and live demo links.</li>
+              <li>Practice mock technical interviews and step up to the next Intern Ignite level.</li>
+            </ul>
+          </div>
+
+          <div class="tier-card">
+            <h3>⚡ Medium Score (50% – 74%)</h3>
+            <ul>
+              <li>Review the exact questions you missed in your Detailed Answer Review.</li>
+              <li>Build mini-projects focusing on your weaker topics in your chosen CSE specialization.</li>
+              <li>Retake the 30-question quiz to verify improvement with a fresh set of questions.</li>
+            </ul>
+          </div>
+
+          <div class="tier-card">
+            <h3>📘 Building Foundations (&lt; 50%)</h3>
+            <ul>
+              <li>Focus on core fundamentals of your selected CSE field before jumping into advanced frameworks.</li>
+              <li>Solve 2–3 small coding, SQL, or analytical exercises daily.</li>
+              <li>Start with the Beginner 30-question track until you consistently score above 75%.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:center; gap:14px; flex-wrap:wrap; margin-top:26px;">
+          <a class="btn-flame" href="registration.html">Start New Assessment →</a>
+          <a class="btn-secondary" href="contact.html">Contact Mentors</a>
+          <a class="btn-secondary" href="index.html">← Back to Home</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    © 2026 Intern Ignite. All Rights Reserved.
+  </footer>
+
+  <script src="assets/common.js"></script>
+  <script>
+    const topicAdvice = {
+      'HTML & Web Basics': 'Practice semantic tags (<header>, <nav>, <main>, <form>), accessibility attributes (alt, label), and form controls.',
+      'CSS Basics': 'Review the CSS Box Model (margin vs padding), selectors (#id vs .class), and typography properties.',
+      'CSS & Layout': 'Build responsive layouts using Flexbox, CSS Grid, specificity rules, and box-sizing: border-box.',
+      'CSS & Architecture': 'Study flex-grow/basis math, GPU compositor animations, and Core Web Vitals.',
+      'JavaScript Basics': 'Trace code by hand for array indexing, string methods, modulo, and + operator type coercion.',
+      'JavaScript & ES6': 'Master .map(), .filter(), .reduce(), destructuring, spread syntax, === vs ==, and Promises/async-await.',
+      'JS Runtime & Internals': 'Focus on Event Loop queues (microtasks vs macrotasks), closures, WeakMap, and prototype chains.',
+      'Programming Logic': 'Write dry-run tables for loops, conditionals, slicing, and boolean expressions.',
+      'Databases & SQL': 'Practice SELECT, WHERE, GROUP BY vs HAVING, JOINs, Foreign Keys, and ACID isolation levels.',
+      'SQL for Analytics': 'Practice COUNT, SUM, DISTINCT, ORDER BY, GROUP BY, and date/revenue filtering.',
+      'SQL Aggregations': 'Master HAVING vs WHERE, CTEs (WITH), LEFT JOINs, and COUNT(col) vs COUNT(*).',
+      'SQL Window Functions': 'Practice ROW_NUMBER(), RANK(), DENSE_RANK(), LAG(), and rolling ROWS BETWEEN frames.',
+      'Python & Pandas': 'Practice DataFrame filtering, groupby().mean(), pd.merge(), missing data handling, and vectorization.',
+      'Descriptive Statistics': 'Review mean, median, mode, quartiles, IQR, and choosing the right chart per metric.',
+      'Statistical Spread': 'Study variance, standard deviation, Pearson correlation, skewness, and Tukey IQR fences.',
+      'Hypothesis Testing': 'Review p-values, significance alpha, statistical power, multiple comparisons, and Simpson’s Paradox.',
+      'Data Visualization': 'Match charts to questions cleanly (Line for trends, Bar for categories, Scatter for correlations, Box for spread).',
+      'Data Cleaning': 'Practice profiling missing values, deduplication, type casting, and outlier handling.',
+      'A/B Testing & KPIs': 'Practice conversion lift, churn, cohort retention, randomization, and guardrail metrics.',
+      'AI Search Basics': 'Trace BFS (Queue), DFS (Stack), branching factor node counts, and uninformed vs informed search.',
+      'Heuristic Search': 'Practice A* f(n) = g(n) + h(n), admissible vs consistent heuristics, and Hill Climbing limits.',
+      'Game Playing & Adversarial AI': 'Trace 2-ply Minimax trees and Alpha-Beta pruning cutoffs by hand.',
+      'Natural Language Processing': 'Review tokenization, n-grams, TF-IDF, lemmatization vs stemming, and dense embeddings.',
+      'LLMs & Generative AI': 'Study RAG pipelines, Vector DBs, few-shot prompting, context windows, and prompt injection defenses.',
+      'LLMs & Transformers': 'Study scaled dot-product attention, multi-head d_k math, positional encodings, KV cache, and Top-p.',
+      'Supervised Learning': 'Practice Linear vs Logistic Regression, KNN, Decision Trees, and train/test splitting.',
+      'Model Evaluation': 'Master Confusion Matrix (TP/TN/FP/FN), Accuracy, Overfitting vs Underfitting, and validation splits.',
+      'Classification Metrics': 'Practice Precision, Recall, F1-Score, and ROC-AUC vs PR-AUC trade-offs.',
+      'Optimization': 'Practice Gradient Descent weight updates (w - eta*grad), Adam/AdamW, and mixed precision.',
+      'Deep Learning': 'Review ReLU vs Sigmoid, Dropout, Residual skip connections, BatchNorm vs LayerNorm, and parameter counting.',
+      'Ensemble Methods': 'Compare Bagging (Random Forest) vs Boosting (XGBoost/LightGBM) and learning rate shrinkage.',
+      'QA & Test Automation': 'Practice Testing Pyramid, Page Object Model, explicit waits, mocking, and Playwright/Pytest.',
+      'Docker & Containers': 'Review Dockerfile layer caching, port mapping (-p), volumes, .dockerignore, and multi-stage builds.',
+      'CI/CD & Release Engineering': 'Study GitHub Actions jobs/steps, Blue-Green vs Canary vs Rolling releases, and GitOps.',
+      'Linux & Shell Scripting': 'Practice ls, grep, chmod, lsof/ss port checks, bash && chaining, and exit codes.',
+      'Networking Ports & Protocols': 'Memorize core ports (80, 443, 22, 53, 25/587), TCP vs UDP, DNS, and OSI layers.',
+      'Application Security': 'Review SQL Injection parameterization, XSS (Stored vs Reflected), CSRF, and secure cookie flags.',
+      'OWASP & Web Security': 'Study SSRF, BOLA/IDOR, HSTS, CSP, PKCE, and constant-time comparison.',
+      'Mobile Foundations': 'Review Kotlin/Swift/Dart basics, local SQLite storage, runtime permissions, and UI thread safety.',
+      'Activity & App Lifecycle': 'Trace Android Activity lifecycle callbacks, configuration changes, ViewModel, and WorkManager.',
+      'DSA & Complexity': 'Analyze loop Big-O complexity, Binary Search, Hash Maps, Heaps, LRU Cache, and Graph traversals.',
+      'Algorithms': 'Practice Two-Pointer, Sliding Window, Prefix Sums, Cycle Detection, and Dijkstra/Bellman-Ford.',
+      'Operating Systems': 'Review Process vs Thread, Deadlock Coffman conditions, Virtual Memory paging, and Mutex vs Semaphore.',
+      'System Design': 'Study caching latency, rate limiting (Token Bucket), consistent hashing, reverse proxies, and CAP theorem.',
+    };
+
+    function renderPersonalized() {
+      const container = document.getElementById('personalizedSection');
+      let result = null;
+      try {
+        const raw = localStorage.getItem('lastQuizResult');
+        if (raw) result = JSON.parse(raw);
+      } catch {
+        result = null;
+      }
+
+      if (!result) {
+        container.innerHTML = `
+          <section class="glass-card personal-banner">
+            <h2 style="margin-top:0;">👋 Get Personalized Recommendations</h2>
+            <p style="margin:0; color:#e5e7eb;">
+              Complete a 30-question assessment in your CSE field first to unlock a custom roadmap based on your score and weakest topics.
+            </p>
+          </section>
+        `;
+        return;
+      }
+
+      const name = localStorage.getItem('username') || 'Candidate';
+      const field = result.field || localStorage.getItem('quizField') || localStorage.getItem('cseField') || 'Core CS & DSA';
+      const total = result.totalQuestions || 30;
+      const pct = result.percentage !== undefined ? result.percentage : Math.round((result.score / total) * 100);
+      const nextStep =
+        result.level === 'Beginner' && pct >= 75
+          ? `You scored 75%+ on Beginner in ${field}! You are ready to challenge the Intermediate 30-question track.`
+          : result.level === 'Intermediate' && pct >= 75
+            ? `Great work on Intermediate in ${field}! Step up to the Advanced track to test deep mastery.`
+            : result.level === 'Advanced' && pct >= 75
+              ? `Strong Advanced performance in ${field}! Focus on portfolio projects, mock interviews, and applying for internships.`
+              : `Focus on the priority topics below and take another fresh 30-question ${field} (${result.level}) quiz to push past 75%.`;
+
+      const weakTopics = (result.topicBreakdown || [])
+        .filter((t) => t.accuracy < 75)
+        .sort((a, b) => a.accuracy - b.accuracy)
+        .slice(0, 4);
+
+      const weakHtml = weakTopics.length
+        ? weakTopics
+            .map(
+              (t) => `
+            <div class="weak-topic-box">
+              <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:6px;">
+                <span style="color:#ffd08a;">${InternIgnite.escapeHtml(t.topic)}</span>
+                <span style="color:#fca5a5;">${t.accuracy}%</span>
+              </div>
+              <p style="margin:0; font-size:13px; color:#d1d5db;">
+                ${InternIgnite.escapeHtml(topicAdvice[t.topic] || 'Review core concepts and practice targeted exercises in this topic.')}
+              </p>
+            </div>
+          `
+            )
+            .join('')
+        : '<p style="color:#6ee7b7; margin:8px 0 0;">All assessed topics scored 75% or above — keep up the momentum!</p>';
+
+      container.innerHTML = `
+        <section class="glass-card personal-banner">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <h2 style="margin:0;">🎯 Personalized Plan for ${InternIgnite.escapeHtml(name)}</h2>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <span class="level-badge" style="background: rgba(99,102,241,0.28); color:#e0e7ff; border:1px solid rgba(165,180,252,0.45);">
+                ${InternIgnite.escapeHtml(field)}
+              </span>
+              <span class="level-badge ${InternIgnite.levelBadgeClass(result.level)}">
+                ${InternIgnite.escapeHtml(result.level)} • ${result.score}/${total} (${pct}%)
+              </span>
+            </div>
+          </div>
+          <p style="margin:12px 0 14px; color:#f3f4f6;">${InternIgnite.escapeHtml(nextStep)}</p>
+          <h3 style="margin:0 0 4px; font-size:16px;">Priority Focus Areas</h3>
+          <div class="weak-topic-list">${weakHtml}</div>
+        </section>
+      `;
+    }
+
+    renderPersonalized();
+  </script>
+</body>
+</html>

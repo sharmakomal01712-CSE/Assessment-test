@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intern Ignite | Internship Readiness Analyzer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    .hero {
+      max-width: 960px;
+      text-align: center;
+      padding: 36px 10px 26px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 52px);
+      line-height: 1.15;
+      margin: 0 0 18px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      max-width: 710px;
+      margin: 0 auto 30px;
+      color: #d1d5db;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .domains-section,
+    .levels-section {
+      width: 100%;
+      max-width: 1100px;
+      margin-top: 38px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .section-header h2 {
+      margin: 0 0 8px;
+      font-size: 26px;
+    }
+
+    .section-header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+
+    .domains-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .domain-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 18px;
+      text-decoration: none;
+      color: #ffffff;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .domain-card:hover {
+      transform: translateY(-3px);
+      border-color: #ffb347;
+      background: rgba(255, 107, 0, 0.14);
+    }
+
+    .domain-card strong {
+      font-size: 16px;
+      color: #ffd08a;
+    }
+
+    .domain-card span {
+      font-size: 13px;
+      color: #d1d5db;
+    }
+
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .level-card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .level-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 179, 71, 0.55);
+    }
+
+    .level-card h3 {
+      margin: 12px 0 8px;
+      font-size: 21px;
+    }
+
+    .level-card p {
+      color: #d1d5db;
+      font-size: 14px;
+      margin: 0 0 16px;
+      flex: 1;
+    }
+
+    .level-meta {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px;
+      font-size: 13px;
+      color: #e5e7eb;
+    }
+
+    .level-meta li {
+      padding: 4px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 24 24" fill="url(#grad)" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff6b00"/>
+            <stop offset="100%" stop-color="#ffb347"/>
+          </linearGradient>
+        </defs>
+        <path d="M12 2C10 5 10 7 11 9C12 11 11 13 9 15C7 17 7 20 12 22C17 20 17 17 15 15C13 13 12 11 13 9C14 7 14 5 12 2Z"/>
+      </svg>
+      <span class="logo-text">Intern <span class="brand-ignite">Ignite</span></span>
+    </a>
+
+    <nav class="site-nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="registration.html">Assessment</a>
+      <a href="dashboard.html">My Dashboard</a>
+      <a href="recommendation.html">Recommendation</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <section class="hero">
+      <h1 class="gradient-title">Welcome to Intern Ignite</h1>
+      <p>
+        Assess your internship readiness across every Computer Science &amp; Engineering field — Web Development, Data Analytics, AI, Machine Learning, Automation &amp; DevOps, Cloud, Cybersecurity, Mobile, and Core CS/DSA — calibrated to your chosen skill level.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-secondary" href="dashboard.html">My Dashboard &amp; Stored Tests</a>
+        <a class="btn-secondary" href="recommendation.html">View Study Roadmaps</a>
+      </div>
+    </section>
+
+    <section class="domains-section">
+      <div class="section-header">
+        <h2>Select Your Computer Science Engineering Field</h2>
+        <p>Click any specialization to choose your skill level and start a tailored 30-question quiz.</p>
+      </div>
+
+      <div class="domains-grid">
+        <a class="domain-card" href="registration.html?field=Web%20Development">
+          <strong>🌐 Web Development</strong>
+          <span>HTML5, CSS3, JavaScript, ES6, DOM, React &amp; Web Performance</span>
+        </a>
+        <a class="domain-card" href="registration.html?field=Data%20Analytics">
+          <strong>📊 Data Analytics</strong>
+          <span>SQL, Pandas, Statistics, BI Charts, Window Functions &amp; A/B Testing</span>
+        </a>
+        <a class="domain-card" href="registration.html?field=Artificial%20Intelligence">
+          <strong>🤖 Artificial Intelligence</strong>
+          <span>Search (BFS/A*), Minimax, NLP, RAG, Transformers &amp; LLMs</span>
+        </a>
+        <a class="domain-card" href="registration.html?field=Machine%20Learning">
+          <strong>🧠 Machine Learning</strong>
+          <span>Regression, Trees/XGBoost, Metrics, Regularization &amp; Deep Learning</span>
+        </a>
+        <a class="domain-card" href="registration.html?field=Automation%20%26%20DevOps">
+          <strong>⚙️ Automation &amp; DevOps</strong>
+          <span>Playwright/Selenium, Python/Bash, Regex, Docker, CI/CD &amp; Kubernetes</span>
+        </a>
+        <a class="domain-card" href="registration.html?field=Backend%20%26%20Cloud">
+          <strong>☁️ Backend &amp; Cloud</strong>
+          <span>REST APIs, Databases, Caching, Auth, AWS &amp; System Design</span>
+        </a>
+        <a class="domain-card" href="registration.html?field=Cybersecurity%20%26%20Networking">
+          <strong>🛡️ Cybersecurity &amp; Networking</strong>
+          <span>TCP/IP, Ports, Subnetting, Encryption, OWASP &amp; Zero Trust</span>
+        </a>
+        <a class="domain-card" href="registration.html?field=Mobile%20App%20Development">
+          <strong>📱 Mobile App Development</strong>
+          <span>Android/Kotlin, iOS/Swift, Flutter, React Native, Lifecycle &amp; Sync</span>
+        </a>
+        <a class="domain-card" href="registration.html?field=Core%20CS%20%26%20DSA">
+          <strong>💻 Core CS &amp; DSA</strong>
+          <span>Arrays, Trees, Graphs, DP, Big-O, OS, DBMS &amp; OOP</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="levels-section">
+      <div class="section-header">
+        <h2>Choose Your Skill Level First</h2>
+        <p>Every field supports Beginner, Intermediate, and Advanced tiers with 30 dynamic questions each.</p>
+      </div>
+
+      <div class="levels-grid">
+        <div class="level-card">
+          <div><span class="level-badge level-beginner">Beginner Track</span></div>
+          <h3>Foundational Readiness</h3>
+          <p>Validate core building blocks in your chosen CSE field with foundational concepts and code/data traces.</p>
+          <ul class="level-meta">
+            <li>• 30 Dynamic Field-Specific Questions</li>
+            <li>• Fresh shuffled questions every attempt</li>
+            <li>• 30-minute guided timer</li>
+          </ul>
+          <a class="btn-secondary" href="registration.html?level=Beginner">Select Beginner Level</a>
+        </div>
+
+        <div class="level-card">
+          <div><span class="level-badge level-intermediate">Intermediate Track</span></div>
+          <h3>Applied Engineering</h3>
+          <p>Test real internship-ready skills: real-world tools, queries, algorithms, metrics, and workflows.</p>
+          <ul class="level-meta">
+            <li>• 30 Dynamic Field-Specific Questions</li>
+            <li>• Topic-by-topic accuracy report</li>
+            <li>• Personalized roadmap feedback</li>
+          </ul>
+          <a class="btn-secondary" href="registration.html?level=Intermediate">Select Intermediate Level</a>
+        </div>
+
+        <div class="level-card">
+          <div><span class="level-badge level-advanced">Advanced Track</span></div>
+          <h3>Interview &amp; Architecture Mastery</h3>
+          <p>Challenge yourself with deep internals, optimization math, security, scalability, and advanced design.</p>
+          <ul class="level-meta">
+            <li>• 30 Dynamic Field-Specific Questions</li>
+            <li>• Randomized scenarios every run</li>
+            <li>• Detailed answer explanations</li>
+          </ul>
+          <a class="btn-secondary" href="registration.html?level=Advanced">Select Advanced Level</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    © 2026 Intern Ignite. All Rights Reserved.
+  </footer>
+
+</body>
+</html>

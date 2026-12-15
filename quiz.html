@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Intern Ignite | 30-Question Readiness Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css">
+  <style>
+    .quiz-shell {
+      width: 100%;
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .quiz-topbar {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 20px 26px;
+    }
+
+    .quiz-meta-left h1 {
+      font-size: 24px;
+      margin: 0 0 6px;
+    }
+
+    .quiz-submeta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .quiz-meta-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .timer-pill {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 179, 71, 0.45);
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: #ffd08a;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .timer-pill.warning {
+      border-color: #ef4444;
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.2);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ff6b00, #ffb347);
+      transition: width 0.25s ease;
+    }
+
+    .question-card {
+      padding: 28px;
+    }
+
+    .question-item {
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .question-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topic-tag {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.28);
+      border: 1px solid rgba(165, 180, 252, 0.35);
+      color: #e0e7ff;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .q-text {
+      font-size: 17px;
+      font-weight: 600;
+      color: #ffffff;
+      margin: 0 0 16px;
+      white-space: pre-wrap;
+      line-height: 1.55;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+      font-size: 15px;
+      color: #f3f4f6;
+    }
+
+    .option-label:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 179, 71, 0.55);
+    }
+
+    .option-label.selected {
+      background: rgba(255, 107, 0, 0.2);
+      border-color: #ffb347;
+      color: #ffffff;
+    }
+
+    .option-label input[type="radio"] {
+      margin-top: 4px;
+      accent-color: #ff6b00;
+      transform: scale(1.15);
+      flex-shrink: 0;
+    }
+
+    .option-key {
+      font-weight: 700;
+      color: #ffb347;
+      min-width: 20px;
+    }
+
+    .q-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .palette-card {
+      padding: 22px;
+      position: sticky;
+      top: 94px;
+    }
+
+    .palette-card h3 {
+      margin: 0 0 6px;
+      font-size: 16px;
+    }
+
+    .palette-stats {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-bottom: 14px;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .pal-btn {
+      padding: 8px 0;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(15, 23, 42, 0.5);
+      color: #e5e7eb;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.2s, background 0.2s;
+    }
+
+    .pal-btn:hover {
+      transform: scale(1.06);
+      border-color: #ffb347;
+    }
+
+    .pal-btn.answered {
+      background: rgba(16, 185, 129, 0.28);
+      border-color: rgba(16, 185, 129, 0.7);
+      color: #a7f3d0;
+    }
+
+    .pal-btn.flagged {
+      background: rgba(245, 158, 11, 0.28);
+      border-color: rgba(245, 158, 11, 0.8);
+      color: #fde68a;
+    }
+
+    .pal-btn.current {
+      outline: 2px solid #ff6b00;
+      outline-offset: 1px;
+    }
+
+    .palette-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: #cbd5e1;
+      margin-bottom: 18px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 4px;
+    }
+
+    .btn-flag {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-flag.active {
+      background: rgba(245, 158, 11, 0.35);
+      border-color: #fbbf24;
+    }
+
+    .loading-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    @media (max-width: 920px) {
+      .quiz-shell {
+        grid-template-columns: 1fr;
+      }
+      .palette-card {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a href="index.html" class="logo">
+      <svg viewBox="0 0 24 24" fill="url(#grad)" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ff6b00"/>
+            <stop offset="100%" stop-color="#ffb347"/>
+          </linearGradient>
+        </defs>
+        <path d="M12 2C10 5 10 7 11 9C12 11 11 13 9 15C7 17 7 20 12 22C17 20 17 17 15 15C13 13 12 11 13 9C14 7 14 5 12 2Z"/>
+      </svg>
+      <span class="logo-text">Intern <span class="brand-ignite">Ignite</span></span>
+    </a>
+
+    <nav class="site-nav">
+      <a href="index.html">Home</a>
+      <a href="registration.html" class="active">Assessment</a>
+      <a href="dashboard.html">My Dashboard</a>
+      <a href="recommendation.html">Recommendation</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main class="page-main">
+    <div class="quiz-shell" id="quizShell">
+      <div class="glass-card quiz-topbar">
+        <div class="quiz-meta-left" style="flex: 1; min-width: 240px;">
+          <h1 class="gradient-title">Internship Readiness Quiz</h1>
+          <div class="quiz-submeta">
+            <span id="fieldBadge" class="topic-tag" style="display:none;"></span>
+            <span id="levelBadge" class="level-badge level-beginner">Select Field &amp; Level</span>
+            <span id="candidateLabel">30-question field-specific assessment</span>
+          </div>
+          <div class="progress-wrap">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="quiz-meta-right">
+          <button type="button" class="btn-secondary" id="viewModeBtn" onclick="toggleViewMode()" style="display:none;">
+            Show All 30
+          </button>
+          <button type="button" class="btn-secondary" id="newSetBtn" onclick="regenerateQuiz()" title="Start a fresh set of 30 questions" style="display:none;">
+            ↻ New Set
+          </button>
+          <div class="timer-pill" id="timerDisplay">30:00</div>
+        </div>
+      </div>
+
+      <!-- Pre-start Field & Level Selection (shown if user opens quiz.html without choosing first) -->
+      <div class="glass-card loading-state" id="setupBox" style="display: none; text-align: left; max-width: 640px; margin: 0 auto;">
+        <h2 style="margin-top:0;">🎯 Select Your CSE Field &amp; Skill Level</h2>
+        <p style="color:#cbd5e1; font-size:14px;">Choose your Computer Science specialization and skill level first to start your 30-question quiz.</p>
+        <div class="form-group">
+          <label for="quickField">CSE Field / Specialization *</label>
+          <select id="quickField" class="form-control">
+            <option value="">-- Choose Your Field --</option>
+            <option value="Web Development">Web Development</option>
+            <option value="Data Analytics">Data Analytics</option>
+            <option value="Artificial Intelligence">Artificial Intelligence</option>
+            <option value="Machine Learning">Machine Learning</option>
+            <option value="Automation & DevOps">Automation &amp; DevOps</option>
+            <option value="Backend & Cloud">Backend &amp; Cloud</option>
+            <option value="Cybersecurity & Networking">Cybersecurity &amp; Networking</option>
+            <option value="Mobile App Development">Mobile App Development</option>
+            <option value="Core CS & DSA">Core CS &amp; DSA</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="quickLevel">Skill Level *</label>
+          <select id="quickLevel" class="form-control">
+            <option value="">-- Choose Skill Level --</option>
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate">Intermediate</option>
+            <option value="Advanced">Advanced</option>
+          </select>
+        </div>
+        <div id="setupAlert" class="alert-banner"></div>
+        <button type="button" class="btn-flame" style="width:100%;" onclick="confirmQuickSetup()">Start Quiz →</button>
+      </div>
+
+      <div class="glass-card loading-state" id="loadingBox" style="display: none;">
+        <h2>⚡ Preparing Your 30-Question Quiz...</h2>
+        <p style="color: #cbd5e1;">Please wait a moment while we assemble your level-specific assessment.</p>
+      </div>
+
+      <!-- Main Question Area -->
+      <section class="glass-card question-card" id="questionArea" style="display: none;">
+        <div id="quizAlert" class="alert-banner" role="alert"></div>
+        <div id="questionsContainer"></div>
+
+        <div class="q-controls" id="focusControls">
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-secondary" id="prevBtn" onclick="goRelative(-1)">← Previous</button>
+            <button type="button" class="btn-flag" id="flagBtn" onclick="toggleFlagCurrent()">⚑ Mark for Review</button>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button type="button" class="btn-flame" id="nextBtn" onclick="goRelative(1)">Next →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Question Palette Sidebar -->
+      <aside class="glass-card palette-card" id="paletteArea" style="display: none;">
+        <h3>Question Navigator (1–30)</h3>
+        <div class="palette-stats" id="paletteStats">Answered: 0 / 30</div>
+
+        <div class="palette-grid" id="paletteGrid"></div>
+
+        <div class="palette-legend">
+          <span><span class="legend-dot" style="background:#10b981;"></span>Answered</span>
+          <span><span class="legend-dot" style="background:#f59e0b;"></span>Review</span>
+          <span><span class="legend-dot" style="background:#334155;"></span>Pending</span>
+        </div>
+
+        <button type="button" class="btn-flame" id="submitBtn" style="width: 100%;" onclick="handleSubmitClick()">
+          Submit Assessment
+        </button>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    © 2026 Intern Ignite. All Rights Reserved.
+  </footer>
+
+  <script src="assets/common.js"></script>
+  <script>
+    const TOTAL_SECONDS = 30 * 60; // 30 minutes for 30 questions
+    let quizSession = null;
+    let questions = [];
+    let currentIndex = 0;
+    let showAllMode = false;
+    let answers = {}; // { q1: 'A', ... }
+    let flagged = new Set();
+    let remainingSeconds = TOTAL_SECONDS;
+    let timerInterval = null;
+    let startTimeMs = Date.now();
+    let isSubmitting = false;
+
+    const candidateName = localStorage.getItem('username') || 'Candidate';
+    const registrationId = localStorage.getItem('registrationId') || null;
+    let activeField = localStorage.getItem('cseField') || '';
+    let activeLevelRaw = localStorage.getItem('skills') || '';
+    let careerGoal = localStorage.getItem('careerGoal') || '';
+
+    function normalizeLevel(raw) {
+      const l = String(raw || '').toLowerCase();
+      if (l.includes('inter')) return 'Intermediate';
+      if (l.includes('adv')) return 'Advanced';
+      return 'Beginner';
+    }
+
+    let activeLevel = activeLevelRaw ? normalizeLevel(activeLevelRaw) : '';
+
+    function showQuizAlert(msg, type = 'error') {
+      const box = document.getElementById('quizAlert');
+      box.className = `alert-banner ${type}`;
+      box.textContent = msg;
+    }
+
+    function clearQuizAlert() {
+      const box = document.getElementById('quizAlert');
+      box.className = 'alert-banner';
+      box.textContent = '';
+    }
+
+    function getRecentExcludeIds() {
+      try {
+        const key = `recentIds_${activeField}_${activeLevel}`;
+        const stored = JSON.parse(localStorage.getItem(key) || '[]');
+        return Array.isArray(stored) ? stored.slice(-60) : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveRecentIds(qs) {
+      try {
+        const key = `recentIds_${activeField}_${activeLevel}`;
+        const existing = getRecentExcludeIds();
+        const combined = [...existing, ...qs.map((q) => q.id)].slice(-60);
+        localStorage.setItem(key, JSON.stringify(combined));
+      } catch {
+        // ignore storage quota errors
+      }
+    }
+
+    function confirmQuickSetup() {
+      const qf = document.getElementById('quickField').value;
+      const ql = document.getElementById('quickLevel').value;
+      const alertEl = document.getElementById('setupAlert');
+      if (!qf || !ql) {
+        alertEl.className = 'alert-banner error';
+        alertEl.textContent = 'Please select both your CSE Field and Skill Level before starting.';
+        return;
+      }
+      alertEl.className = 'alert-banner';
+      activeField = qf;
+      activeLevel = normalizeLevel(ql);
+      careerGoal = careerGoal || qf;
+      localStorage.setItem('cseField', activeField);
+      localStorage.setItem('skills', activeLevel);
+      document.getElementById('setupBox').style.display = 'none';
+      loadQuizSession();
+    }
+
+    function initQuizFlow() {
+      if (!activeField || !activeLevel) {
+        document.getElementById('setupBox').style.display = 'block';
+        if (activeField) document.getElementById('quickField').value = activeField;
+        if (activeLevel) document.getElementById('quickLevel').value = activeLevel;
+        return;
+      }
+      loadQuizSession();
+    }
+
+    async function loadQuizSession() {
+      clearQuizAlert();
+      document.getElementById('setupBox').style.display = 'none';
+      document.getElementById('loadingBox').style.display = 'block';
+      document.getElementById('questionArea').style.display = 'none';
+      document.getElementById('paletteArea').style.display = 'none';
+      document.getElementById('viewModeBtn').style.display = 'none';
+      document.getElementById('newSetBtn').style.display = 'none';
+
+      const fieldBadge = document.getElementById('fieldBadge');
+      fieldBadge.textContent = activeField;
+      fieldBadge.style.display = 'inline-block';
+
+      const badge = document.getElementById('levelBadge');
+      badge.textContent = `${activeLevel} Level`;
+      badge.className = `level-badge ${InternIgnite.levelBadgeClass(activeLevel)}`;
+
+      document.getElementById('candidateLabel').textContent = `${candidateName} • 30 Questions`;
+
+      try {
+        const res = await fetch(InternIgnite.apiUrl('/api/quiz/generate'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            field: activeField,
+            level: activeLevel,
+            careerGoal,
+            registrationId,
+            studentName: candidateName,
+            studentEmail: localStorage.getItem('useremail') || '',
+            count: 30,
+            excludeIds: getRecentExcludeIds(),
+          }),
+        });
+        const data = await res.json();
+        if (!data.success || !Array.isArray(data.questions) || data.questions.length < 30) {
+          throw new Error(data.message || 'Invalid quiz payload received.');
+        }
+
+        quizSession = data;
+        questions = data.questions;
+        answers = {};
+        flagged = new Set();
+        currentIndex = 0;
+        remainingSeconds = TOTAL_SECONDS;
+        startTimeMs = Date.now();
+        saveRecentIds(questions);
+
+        document.getElementById('loadingBox').style.display = 'none';
+        document.getElementById('questionArea').style.display = 'block';
+        document.getElementById('paletteArea').style.display = 'block';
+        document.getElementById('viewModeBtn').style.display = 'inline-flex';
+        document.getElementById('newSetBtn').style.display = 'inline-flex';
+
+        renderQuestions();
+        renderPalette();
+        updateProgress();
+        startTimer();
+      } catch (err) {
+        console.error(err);
+        document.getElementById('loadingBox').innerHTML = `
+          <h2>⚠️ Could Not Connect to Quiz Server</h2>
+          <p style="color:#fca5a5;">${InternIgnite.escapeHtml(err.message)}</p>
+          <p style="color:#cbd5e1;">Make sure the Intern Ignite server is running (<code>npm start</code>) and try again.</p>
+          <button type="button" class="btn-flame" onclick="loadQuizSession()">Retry Starting Quiz</button>
+        `;
+      }
+    }
+
+    function regenerateQuiz() {
+      const answeredCount = Object.keys(answers).length;
+      if (answeredCount > 0 && !confirm('Start a fresh set of 30 different questions? Your current answers will be reset.')) {
+        return;
+      }
+      clearInterval(timerInterval);
+      loadQuizSession();
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        remainingSeconds--;
+        updateTimerDisplay();
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          submitQuizToServer(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const mins = Math.floor(Math.max(0, remainingSeconds) / 60);
+      const secs = Math.max(0, remainingSeconds) % 60;
+      const el = document.getElementById('timerDisplay');
+      el.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      if (remainingSeconds <= 120) {
+        el.classList.add('warning');
+      } else {
+        el.classList.remove('warning');
+      }
+    }
+
+    function selectAnswer(qNum, letter) {
+      answers[`q${qNum}`] = letter;
+      clearQuizAlert();
+      updateProgress();
+      renderPalette();
+
+      // Update selected visual class cleanly
+      const card = document.getElementById(`question-block-${qNum}`);
+      if (card) {
+        card.querySelectorAll('.option-label').forEach((lbl) => {
+          lbl.classList.toggle('selected', lbl.dataset.opt === letter);
+        });
+      }
+    }
+
+    function buildQuestionMarkup(item) {
+      const qKey = `q${item.number}`;
+      const chosen = answers[qKey] || '';
+      const optionLetters = ['A', 'B', 'C', 'D'];
+
+      const optionsHtml = optionLetters
+        .map((letter) => {
+          const isSelected = chosen === letter;
+          const checkedAttr = isSelected ? 'checked' : '';
+          return `
+            <label class="option-label ${isSelected ? 'selected' : ''}" data-opt="${letter}">
+              <input type="radio" name="${qKey}" value="${letter}" ${checkedAttr}
+                onchange="selectAnswer(${item.number}, '${letter}')">
+              <span class="option-key">${letter}.</span>
+              <span>${InternIgnite.escapeHtml(item.options[letter])}</span>
+            </label>
+          `;
+        })
+        .join('');
+
+      return `
+        <div class="question-item" id="question-block-${item.number}">
+          <div class="q-header">
+            <span class="topic-tag">${InternIgnite.escapeHtml(item.topic)}</span>
+            <span style="font-size: 13px; color: #cbd5e1;">Question ${item.number} of ${questions.length}</span>
+          </div>
+          <p class="q-text">${InternIgnite.escapeHtml(item.q)}</p>
+          <div class="options-list">
+            ${optionsHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById('questionsContainer');
+      const focusControls = document.getElementById('focusControls');
+
+      if (showAllMode) {
+        container.innerHTML = questions.map(buildQuestionMarkup).join('');
+        focusControls.style.display = 'none';
+      } else {
+        const item = questions[currentIndex];
+        container.innerHTML = buildQuestionMarkup(item);
+        focusControls.style.display = 'flex';
+
+        document.getElementById('prevBtn').disabled = currentIndex === 0;
+        const nextBtn = document.getElementById('nextBtn');
+        if (currentIndex === questions.length - 1) {
+          nextBtn.textContent = 'Finish & Submit →';
+        } else {
+          nextBtn.textContent = 'Next →';
+        }
+
+        const flagBtn = document.getElementById('flagBtn');
+        const isFlagged = flagged.has(item.number);
+        flagBtn.classList.toggle('active', isFlagged);
+        flagBtn.textContent = isFlagged ? '★ Marked for Review' : '⚑ Mark for Review';
+      }
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById('paletteGrid');
+      grid.innerHTML = questions
+        .map((item, idx) => {
+          const isAnswered = Boolean(answers[`q${item.number}`]);
+          const isFlagged = flagged.has(item.number);
+          const isCurrent = !showAllMode && idx === currentIndex;
+          const classes = ['pal-btn'];
+          if (isAnswered) classes.push('answered');
+          else if (isFlagged) classes.push('flagged');
+          if (isCurrent) classes.push('current');
+
+          return `<button type="button" class="${classes.join(' ')}" onclick="jumpTo(${idx})">${item.number}</button>`;
+        })
+        .join('');
+    }
+
+    function updateProgress() {
+      const answeredCount = Object.keys(answers).length;
+      const total = questions.length || 30;
+      const pct = Math.round((answeredCount / total) * 100);
+      document.getElementById('paletteStats').textContent = `Answered: ${answeredCount} / ${total} (${pct}%)`;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+    }
+
+    function jumpTo(idx) {
+      currentIndex = Math.max(0, Math.min(questions.length - 1, idx));
+      if (showAllMode) {
+        const el = document.getElementById(`question-block-${questions[currentIndex].number}`);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        renderQuestions();
+        renderPalette();
+      }
+    }
+
+    function goRelative(delta) {
+      if (delta > 0 && currentIndex === questions.length - 1) {
+        handleSubmitClick();
+        return;
+      }
+      jumpTo(currentIndex + delta);
+    }
+
+    function toggleFlagCurrent() {
+      const qNum = questions[currentIndex].number;
+      if (flagged.has(qNum)) flagged.delete(qNum);
+      else flagged.add(qNum);
+      renderQuestions();
+      renderPalette();
+    }
+
+    function toggleViewMode() {
+      showAllMode = !showAllMode;
+      document.getElementById('viewModeBtn').textContent = showAllMode ? 'Focus Mode (1-by-1)' : 'Show All 30';
+      renderQuestions();
+      renderPalette();
+    }
+
+    function handleSubmitClick() {
+      if (isSubmitting) return;
+      const unanswered = questions.filter((q) => !answers[`q${q.number}`]);
+      if (unanswered.length > 0) {
+        const firstMissing = unanswered[0];
+        showQuizAlert(
+          `${unanswered.length} question(s) are still unanswered (first unanswered: Question ${firstMissing.number}). Please answer all 30 questions before submitting.`
+        );
+        jumpTo(firstMissing.number - 1);
+        return;
+      }
+      submitQuizToServer(false);
+    }
+
+    async function submitQuizToServer(autoExpired) {
+      if (isSubmitting || !quizSession) return;
+      isSubmitting = true;
+      clearInterval(timerInterval);
+
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = autoExpired ? 'Time Up — Grading...' : 'Grading 30 Questions...';
+
+      const elapsedSeconds = Math.round((Date.now() - startTimeMs) / 1000);
+
+      try {
+        const res = await fetch(InternIgnite.apiUrl('/api/quiz/submit'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            sessionId: quizSession.sessionId,
+            registrationId,
+            studentName: candidateName,
+            email: localStorage.getItem('useremail') || '',
+            answers,
+            timeTakenSeconds: elapsedSeconds,
+          }),
+        });
+        const result = await res.json();
+        if (!result.success) {
+          throw new Error(result.message || 'Failed to grade quiz.');
+        }
+
+        localStorage.setItem('finalScore', String(result.score));
+        localStorage.setItem('totalQuestions', String(result.totalQuestions));
+        localStorage.setItem('quizField', result.field || activeField);
+        localStorage.setItem('quizLevel', result.level);
+        localStorage.setItem('lastSessionId', result.sessionId);
+        localStorage.setItem('lastQuizResult', JSON.stringify(result));
+
+        window.location.href = `result.html?session=${encodeURIComponent(result.sessionId)}`;
+      } catch (err) {
+        isSubmitting = false;
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Assessment';
+        showQuizAlert(`Submission failed: ${err.message}`);
+      }
+    }
+
+    initQuizFlow();
+  </script>
+</body>
+</html>
